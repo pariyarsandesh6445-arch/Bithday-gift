@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my love</title>
+
+    <style>
+        body{
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            background: 
+        
+        linear-gradient(to right, #ff9a9e,#fad0c4);
+        }
+
+        h1{
+            margin-top: 100px;
+            color: white;
+            font-size: 40px;
+        }
+        p{
+            color: white;
+            font-size: 20px;
+
+        }
+
+        button{
+            padding: 12px 25px;
+            font-size: 18px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .heart{
+            position: absolute;
+            color: red;
+            font-size:20px ;
+            animation: float 5s linear infinite;
+
+        }
+        @keyframes float {
+            0%{ 
+                tranaform: translateY(100vh);
+            }
+            100%{
+                transform: translateY(-10vh);
+            }
+        
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Hi 💘</h1>
+    <img src="../Gift/fg.jpeg" width="200" style="border-radius: 20px;">
+    <p id="days"></p>
+    <button onClick="showlove()">Tap for Surprise💌</button>
+
+    <p id="sane"></p>
+
+    <script>
+        let startDate = newDate("2081/01/20");
+
+        let today = new Date();
+        let diff = Math.floor((today-startDate)/(1000*60*60*24));
+
+        document. getElementById("days").innerHTML = "We have been together for"+ diff +"days 💗.";
+
+
+        function showlove()
+            {
+                document.getElementById("message").innerHTML="You are my happiness...";
+            }
+
+            function createHeart()
+            {
+                let heart = document.createElement("div");
+                heart.innerHTML = "💗";
+                heart.classList.add("Heart");
+                heart.style.left = Math.random() + 100 + "vw";
+
+
+                document.body.appendChild(heart);
+                setTimeout(() => {
+                    heart.remove();
+                    },5000);
+            }
+            setInterval(createHeart, 300);
+            
+        
+    </script>
+    
+</body>
+</html>
